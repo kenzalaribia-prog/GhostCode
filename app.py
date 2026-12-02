@@ -462,7 +462,7 @@ def analyze_with_ruff(code):
             temporary_path = file.name
 
         result = subprocess.run(
-            [sys.executable, "-m", "ruff", "check", "--output-format", "json",
+            [sys.executable, "-m", "ruff", "check", "--isolated", "--no-cache", "--output-format", "json",
              "--select", "E4,E7,E9,F,B", temporary_path],
             capture_output=True, text=True, timeout=20, check=False,
         )
