@@ -453,6 +453,8 @@ RUFF_EXPLANATIONS = {
              "Use None as the default and create the mutable object inside the function."),
 }
 
+RUFF_AST_OVERLAP = {"E722", "B006"}
+
 
 def analyze_with_ruff(code):
     temporary_path = None
@@ -471,6 +473,8 @@ def analyze_with_ruff(code):
 
         results = []
         for item in json.loads(result.stdout or "[]"):
+            if item.get("code") in RUFF_AST_OVERLAP:
+                continue
             code_id = item.get("code", "UNKNOWN")
             explanation, fix = RUFF_EXPLANATIONS.get(
                 code_id,
