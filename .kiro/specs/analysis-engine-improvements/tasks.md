@@ -50,8 +50,8 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
 - [ ] 4. Checkpoint — verify deduplication and new AST rule work in isolation
   - Run `analyze_with_ast` and `analyze_with_ruff` manually against test snippets or via the app UI to confirm: (a) bare-except and mutable-default findings each appear only once from the AST engine; (b) a `train_test_split(X, y)` call triggers a Medium "Unseeded Randomness" finding; (c) a `train_test_split(X, y, random_state=42)` call does not. Ask the user if any behaviour looks wrong.
 
-- [ ] 5. Implement graceful Ruff degradation and dynamic Scanner Status Panel
-  - [ ] 5.1 Initialise `ghostcode_ruff_available` in the session state block
+- [x] 5. Implement graceful Ruff degradation and dynamic Scanner Status Panel
+  - [x] 5.1 Initialise `ghostcode_ruff_available` in the session state block
     - In the session state initialisation block (where `ghostcode_editor`, `ghostcode_findings`, etc. are guarded with `if ... not in st.session_state`), add:
       ```python
       if "ghostcode_ruff_available" not in st.session_state:
@@ -59,7 +59,7 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
       ```
     - _Requirements: 2.5, 2.6_
 
-  - [ ] 5.2 Restructure `analyze_code` to catch Ruff failures gracefully
+  - [x] 5.2 Restructure `analyze_code` to catch Ruff failures gracefully
     - Refactor `analyze_code` so `analyze_with_ast` is called first and its result stored in `ast_results`.
     - Wrap the `analyze_with_ruff(code)` call in a `try/except` catching `FileNotFoundError`, `PermissionError`, `OSError`, `RuntimeError`, and `json.JSONDecodeError`.
     - On **failure**: set `st.session_state["ghostcode_ruff_available"] = False`, call `st.warning` with a message that contains both the word `"Ruff"` and the phrase `"AST results only"`, then `return ast_results`.
@@ -67,7 +67,7 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
     - The existing early-return guard for Syntax Error findings must remain in place.
     - _Requirements: 2.1, 2.2, 2.5_
 
-  - [ ] 5.3 Add `.unavailable` CSS rule to the stylesheet block
+  - [x] 5.3 Add `.unavailable` CSS rule to the stylesheet block
     - In the large `st.markdown('''<style>...</style>''', ...)` block, append the following rule after the `.ready` rule:
       ```css
       .unavailable { color: var(--orange); font: 10px 'DM Mono', monospace; }
@@ -75,7 +75,7 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
     - No other CSS rules are modified.
     - _Requirements: 2.3_
 
-  - [ ] 5.4 Replace the hardcoded Ruff `● READY` row with dynamic rendering in the Scanner Status Panel
+  - [x] 5.4 Replace the hardcoded Ruff `● READY` row with dynamic rendering in the Scanner Status Panel
     - Before the `st.markdown(...)` call that renders the `.scanner` HTML block, add logic to resolve status text and CSS class:
       ```python
       ruff_avail = st.session_state.get("ghostcode_ruff_available", None)

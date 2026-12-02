@@ -146,6 +146,7 @@ st.markdown(
     .engine { display:flex; justify-content:space-between; padding:11px 0;
       border-bottom:1px solid #302744; color:#d6d0e4; font-size:13px; }
     .ready { color:var(--green); font:10px 'DM Mono',monospace; }
+    .unavailable { color: var(--orange); font: 10px 'DM Mono', monospace; }
     .safe { margin-top:14px; padding:11px; border:1px solid #285d4e; border-radius:10px;
       background:#10251f; color:#b9f1dc; font-size:12px; }
     .stButton>button,.stDownloadButton>button { min-height:48px; border:1px solid #bd8cff;
@@ -690,13 +691,20 @@ with load_col:
         st.session_state.ghostcode_findings = None
         st.session_state.ghostcode_last_code = ""
         st.rerun()
+ruff_avail = st.session_state.get("ghostcode_ruff_available", None)
+if ruff_avail is None:
+    ruff_status_text, ruff_status_class = "CHECKING", "ready"
+elif ruff_avail:
+    ruff_status_text, ruff_status_class = "READY", "ready"
+else:
+    ruff_status_text, ruff_status_class = "UNAVAILABLE", "unavailable"
 with status_col:
     st.markdown(
-        '''
+        f'''
         <div class="scanner">
           <div class="scanner-title">🕯️ HAUNTED SCANNER STATUS</div>
           <div class="engine"><span>Custom AST rules</span><span class="ready">● READY</span></div>
-          <div class="engine"><span>Ruff lint engine</span><span class="ready">● READY</span></div>
+          <div class="engine"><span>Ruff lint engine</span><span class="{html.escape(ruff_status_class)}">● {html.escape(ruff_status_text)}</span></div>
           <div class="engine"><span>Submitted code execution</span><span class="ready">● DISABLED</span></div>
           <div class="safe">🔒 GhostCode parses and analyzes the submitted source. It does not run the submitted Python program.</div>
         </div>

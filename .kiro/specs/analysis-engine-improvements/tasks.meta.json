@@ -60,6 +60,61 @@
         "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
         "timestamp": 1796224504326
       }
+    ],
+    "5.1 Initialise `ghostcode_ruff_available` in the session state block": [
+      {
+        "executionId": "f73e5905-4cd3-439b-99b9-fdc7161d212a",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225171202
+      },
+      {
+        "executionId": "f73e5905-4cd3-439b-99b9-fdc7161d212a",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225193664
+      }
+    ],
+    "5.2 Restructure `analyze_code` to catch Ruff failures gracefully": [
+      {
+        "executionId": "451d1942-b859-4776-87cb-6cf2b5d4f063",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225310797
+      },
+      {
+        "executionId": "451d1942-b859-4776-87cb-6cf2b5d4f063",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225329191
+      }
+    ],
+    "5.3 Add `.unavailable` CSS rule to the stylesheet block": [
+      {
+        "executionId": "4d4de448-c781-49ef-b476-67c9eface17b",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225566946
+      },
+      {
+        "executionId": "4d4de448-c781-49ef-b476-67c9eface17b",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225581668
+      }
+    ],
+    "5.4 Replace the hardcoded Ruff `● READY` row with dynamic rendering in the Scanner Status Panel": [
+      {
+        "executionId": "be30d0c8-66dc-4070-bf11-8bdc50753e48",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225650811
+      },
+      {
+        "executionId": "be30d0c8-66dc-4070-bf11-8bdc50753e48",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225676480
+      }
+    ],
+    "5. Implement graceful Ruff degradation and dynamic Scanner Status Panel": [
+      {
+        "executionId": "be30d0c8-66dc-4070-bf11-8bdc50753e48",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796225676572
+      }
     ]
   }
 }
