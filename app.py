@@ -520,7 +520,14 @@ def analyze_code(code):
     ast_results = analyze_with_ast(code)
     if any(item["type"] == "Syntax Error" for item in ast_results):
         return ast_results
-    combined = ast_results + analyze_with_ruff(code)
+    try:
+        ruff_results = analyze_with_ruff(code)
+        st.session_state["ghostcode_ruff_available"] = True
+    except (FileNotFoundError, PermissionError, OSError, RuntimeError, json.JSONDecodeError):
+        st.session_state["ghostcode_ruff_available"] = False
+        st.warning("Ruff could not run. Showing AST results only.")
+        return ast_results
+    combined = ast_results + ruff_results
     unique = {}
     for item in combined:
         unique.setdefault((item["line"], item["message"]), item)
@@ -660,6 +667,8 @@ if "ghostcode_boo_shown_for_scan" not in st.session_state:
     st.session_state.ghostcode_boo_shown_for_scan = 0
 if "ghostcode_scan_had_findings" not in st.session_state:
     st.session_state.ghostcode_scan_had_findings = False
+if "ghostcode_ruff_available" not in st.session_state:
+    st.session_state["ghostcode_ruff_available"] = None
 
 load_col, status_col = st.columns([1.5, 1], gap="large")
 with load_col:
