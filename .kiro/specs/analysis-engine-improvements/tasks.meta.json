@@ -6,6 +6,59 @@
         "executionId": "a981850f-7c96-4c8f-b0bd-0caf8b03b05f",
         "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
         "timestamp": 1796223347570
+      },
+      {
+        "executionId": "19f17017-c646-4ac1-a2d5-3686d5e2abf1",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796223636571
+      }
+    ],
+    "3.1 Initialise alias tracking in `GhostCodeVisitor.__init__`": [
+      {
+        "executionId": "19f17017-c646-4ac1-a2d5-3686d5e2abf1",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796223636730
+      },
+      {
+        "executionId": "ea2bc48b-bf2c-4b1c-869a-9c946cfcf2ad",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796223774218
+      }
+    ],
+    "3.2 Add `visit_ImportFrom` to capture aliased imports": [
+      {
+        "executionId": "ea2bc48b-bf2c-4b1c-869a-9c946cfcf2ad",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796223774381
+      },
+      {
+        "executionId": "c7158051-181b-4b9c-ac66-43a7d6986357",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796224057536
+      }
+    ],
+    "3.3 Add unseeded-randomness detection inside `visit_Call`": [
+      {
+        "executionId": "c7158051-181b-4b9c-ac66-43a7d6986357",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796224057782
+      },
+      {
+        "executionId": "23ea5ce3-7d5e-4bcf-bc88-18540f8e8156",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796224468658
+      }
+    ],
+    "3.4 Add `\"Unseeded Randomness\"` entry to `ICONS`": [
+      {
+        "executionId": "23ea5ce3-7d5e-4bcf-bc88-18540f8e8156",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796224468854
+      },
+      {
+        "executionId": "23ea5ce3-7d5e-4bcf-bc88-18540f8e8156",
+        "chatSessionId": "sess_41b7de73-f3de-4e9f-92f9-45fcbf15544c",
+        "timestamp": 1796224504326
       }
     ]
   }

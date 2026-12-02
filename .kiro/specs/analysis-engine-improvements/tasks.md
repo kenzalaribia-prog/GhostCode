@@ -18,7 +18,7 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
     - _Requirements: 3.1, 3.2, 3.3_
 
 - [ ] 2. Add deduplication filter for Ruff/AST-overlapping rules
-  - [-] 2.1 Define `RUFF_AST_OVERLAP` constant and apply it inside `analyze_with_ruff`
+  - [ ] 2.1 Define `RUFF_AST_OVERLAP` constant and apply it inside `analyze_with_ruff`
     - Add `RUFF_AST_OVERLAP = {"E722", "B006"}` as a module-level constant near `RUFF_EXPLANATIONS` (the natural grouping for Ruff-related data).
     - Inside the `for item in json.loads(...)` loop in `analyze_with_ruff`, add a guard: `if item.get("code") in RUFF_AST_OVERLAP: continue` before the `finding()` call. The check is on the raw JSON `item`, not the constructed finding dict.
     - _Requirements: 1.1, 1.2_
@@ -42,7 +42,7 @@ All `app.py` edits are surgical — no UI layout, CSS outside the one `.unavaila
     - `self.generic_visit(node)` must already be called at the end of `visit_Call`; confirm it is not removed.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-  - [ ] 3.4 Add `"Unseeded Randomness"` entry to `ICONS`
+  - [x] 3.4 Add `"Unseeded Randomness"` entry to `ICONS`
     - In the `ICONS` dict, add `"Unseeded Randomness": "🎲"`.
     - All existing `ICONS` entries must be preserved unchanged.
     - _Requirements: 5.6_

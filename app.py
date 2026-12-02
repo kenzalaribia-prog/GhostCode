@@ -336,6 +336,15 @@ def finding(line, kind, severity, engine, message, explanation, fix):
 class GhostCodeVisitor(ast.NodeVisitor):
     def __init__(self):
         self.findings = []
+        self._train_test_split_aliases: set[str] = {"train_test_split"}
+
+    def visit_ImportFrom(self, node):
+        if node.module == "sklearn.model_selection":
+            for alias in node.names:
+                if alias.name == "train_test_split":
+                    if alias.asname is not None:
+                        self._train_test_split_aliases.add(alias.asname)
+        self.generic_visit(node)
 
     def visit_Call(self, node):
         if isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec"}:
@@ -356,6 +365,17 @@ class GhostCodeVisitor(ast.NodeVisitor):
                         "Prefer shell=False and pass the command as a list of arguments. Validate external input.",
                     ))
                     break
+
+        if isinstance(node.func, ast.Name) and node.func.id in self._train_test_split_aliases:
+            has_random_state = any(kw.arg == "random_state" for kw in node.keywords)
+            has_kwargs_splat = any(kw.arg is None for kw in node.keywords)
+            if not has_random_state and not has_kwargs_splat:
+                self.findings.append(finding(
+                    node.lineno, "Unseeded Randomness", "Medium", "GhostCode AST",
+                    "train_test_split() called without random_state.",
+                    "Omitting random_state means the train/test split differs between runs. Results become non-reproducible and experiments cannot be reliably compared.",
+                    "Pass an explicit integer seed: random_state=42 (or any fixed integer). This ensures the same split is produced every time the code runs.",
+                ))
         self.generic_visit(node)
 
     def visit_ExceptHandler(self, node):
@@ -513,6 +533,7 @@ ICONS = {
     "Syntax Error": "🧟", "Dynamic Execution": "💀", "Shell Execution": "🧨",
     "Bare Except": "🕷️", "Silenced Exception": "🫥",
     "Mutable Default Argument": "🧪", "Potentially Unreachable Code": "👻",
+    "Unseeded Randomness": "🎲",
 }
 
 GHOST_IDENTITIES = {
